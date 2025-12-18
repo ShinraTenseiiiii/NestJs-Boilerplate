@@ -15,7 +15,7 @@ export class TenantsController {
   constructor(private readonly tenantsService: TenantsService) {}
 
   @Post()
-  @Permissions('tenants.create')
+  @Permissions('Administration.Tenants.Create')
   @ApiOperation({ summary: 'Create a new tenant' })
   async create(@Body() createDto: CreateTenantDto): Promise<ApiResponseDto<Tenant>> {
     const tenant = await this.tenantsService.create(createDto);
@@ -23,7 +23,7 @@ export class TenantsController {
   }
 
   @Get()
-  @Permissions('tenants.read')
+  @Permissions('Administration.Tenants.View')
   @ApiOperation({ summary: 'Get all tenants' })
   async findAll(): Promise<ApiResponseDto<Tenant[]>> {
     const tenants = await this.tenantsService.findAll();
@@ -31,7 +31,7 @@ export class TenantsController {
   }
 
   @Get(':id')
-  @Permissions('tenants.read')
+  @Permissions('Administration.Tenants.View')
   @ApiOperation({ summary: 'Get tenant by id' })
   async findOne(@Param('id') id: string): Promise<ApiResponseDto<Tenant>> {
     const tenant = await this.tenantsService.findOne(id);
@@ -39,7 +39,7 @@ export class TenantsController {
   }
 
   @Patch(':id')
-  @Permissions('tenants.update')
+  @Permissions('Administration.Tenants.Edit')
   @ApiOperation({ summary: 'Update tenant' })
   async update(
     @Param('id') id: string,
@@ -50,7 +50,7 @@ export class TenantsController {
   }
 
   @Delete(':id')
-  @Permissions('tenants.delete')
+  @Permissions('Administration.Tenants.Delete')
   @ApiOperation({ summary: 'Delete tenant' })
   async remove(@Param('id') id: string): Promise<ApiResponseDto<null>> {
     await this.tenantsService.remove(id);

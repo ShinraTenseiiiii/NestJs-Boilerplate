@@ -12,6 +12,9 @@ import { AuthResponseDto } from '../dto/auth-response.dto';
 import { BusinessException } from '../../exceptions/exceptions/business.exception';
 import { UnauthorizedException } from '../../exceptions/exceptions/unauthorized.exception';
 import { UserStatus } from '../../../shared/enums';
+import { TenantsService } from '../../../modules/tenants/services/tenants.service';
+import { RolesService } from '../../../modules/roles/services/roles.service';
+import { PermissionsService } from '../../../modules/permissions/services/permissions.service';
 
 @Injectable()
 export class AuthService {
@@ -19,9 +22,13 @@ export class AuthService {
     @InjectRepository(User)
     private userRepository: Repository<User>,
     @InjectRepository(RefreshToken)
+    @InjectRepository(RefreshToken)
     private refreshTokenRepository: Repository<RefreshToken>,
     private jwtService: JwtService,
     private configService: ConfigService,
+    private tenantsService: TenantsService,
+    private rolesService: RolesService,
+    private permissionsService: PermissionsService,
   ) {}
 
   async register(registerDto: RegisterDto): Promise<AuthResponseDto> {
@@ -37,7 +44,29 @@ export class AuthService {
     // Hash password
     const passwordHash = await bcrypt.hash(registerDto.password, 10);
 
-    // Generate email confirmation token
+    // Create Tenant
+    const tenantPayload = {
+      name: registerDto.tenantName,
+      slug:
+        registerDto.tenantSlug ||
+        registerDto.tenantName.toLowerCase().replace(/ /g, '-'),
+    };
+    const tenant = await this.tenantsService.create(tenantPayload);
+
+    // Create Admin Role for Tenant
+    const allPermissions = await this.permissionsService.findAll();
+    const adminRole = await this.rolesService.create(
+      {
+        name: 'Admin',
+        displayName: 'Administrator',
+        description: 'Administrator Role with full access',
+        permissionIds: allPermissions.map((p) => p.id),
+        isDefault: false,
+      },
+      tenant.id,
+    );
+
+    // Generate email confirmation token (kept for schema consistency, though we auto-verify)
     const emailConfirmationToken = crypto.randomBytes(32).toString('hex');
 
     // Create user
@@ -48,13 +77,13 @@ export class AuthService {
       lastName: registerDto.lastName,
       phone: registerDto.phone,
       emailConfirmationToken,
-      status: UserStatus.PENDING,
-      isEmailConfirmed: false,
+      status: UserStatus.ACTIVE, // Auto-activate
+      isEmailConfirmed: true, // Auto-confirm
+      tenantId: tenant.id,
+      roles: [adminRole],
     });
 
     await this.userRepository.save(user);
-
-    // TODO: Send confirmation email
 
     // Generate tokens
     const tokens = await this.generateTokens(user);

@@ -24,7 +24,11 @@ export class RegisterDto {
   @IsString()
   phone?: string;
 
-  @ApiPropertyOptional({ example: 'tenant-slug' })
+  @ApiProperty({ example: 'My Tenant' })
+  @IsString()
+  tenantName: string;
+
+  @ApiPropertyOptional({ example: 'my-tenant' })
   @IsOptional()
   @IsString()
   tenantSlug?: string;

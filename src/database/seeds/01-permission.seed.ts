@@ -26,6 +26,14 @@ export const permissionsSeedData = [
     order: 1,
   },
   {
+    name: 'Administration.Users.View',
+    displayName: 'View Users',
+    description: 'View users list and details',
+    module: 'users',
+    parentName: 'Administration.Users',
+    order: 0,
+  },
+  {
     name: 'Administration.Users.Create',
     displayName: 'Create Users',
     description: 'Create new users',
@@ -66,6 +74,14 @@ export const permissionsSeedData = [
     module: 'roles',
     parentName: 'Administration',
     order: 2,
+  },
+  {
+    name: 'Administration.Roles.View',
+    displayName: 'View Roles',
+    description: 'View roles list and details',
+    module: 'roles',
+    parentName: 'Administration.Roles',
+    order: 0,
   },
   {
     name: 'Administration.Roles.Create',
@@ -118,6 +134,14 @@ export const permissionsSeedData = [
     module: 'tenants',
     parentName: 'Administration',
     order: 4,
+  },
+  {
+    name: 'Administration.Tenants.View',
+    displayName: 'View Tenants',
+    description: 'View tenants list and details',
+    module: 'tenants',
+    parentName: 'Administration.Tenants',
+    order: 0,
   },
   {
     name: 'Administration.Tenants.Create',

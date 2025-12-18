@@ -16,7 +16,7 @@ export class RolesController {
   constructor(private readonly rolesService: RolesService) {}
 
   @Post()
-  @Permissions('roles.create')
+  @Permissions('Administration.Roles.Create')
   @ApiOperation({ summary: 'Create a new role' })
   async create(
     @Body() createRoleDto: CreateRoleDto,
@@ -27,7 +27,7 @@ export class RolesController {
   }
 
   @Get()
-  @Permissions('roles.read')
+  @Permissions('Administration.Roles.View')
   @ApiOperation({ summary: 'Get all roles' })
   async findAll(@CurrentTenant() tenantId: string): Promise<ApiResponseDto<Role[]>> {
     const roles = await this.rolesService.findAll(tenantId);
@@ -35,7 +35,7 @@ export class RolesController {
   }
 
   @Get(':id')
-  @Permissions('roles.read')
+  @Permissions('Administration.Roles.View')
   @ApiOperation({ summary: 'Get role by id' })
   async findOne(
     @Param('id') id: string,
@@ -46,7 +46,7 @@ export class RolesController {
   }
 
   @Patch(':id')
-  @Permissions('roles.update')
+  @Permissions('Administration.Roles.Edit')
   @ApiOperation({ summary: 'Update role' })
   async update(
     @Param('id') id: string,
@@ -58,7 +58,7 @@ export class RolesController {
   }
 
   @Delete(':id')
-  @Permissions('roles.delete')
+  @Permissions('Administration.Roles.Delete')
   @ApiOperation({ summary: 'Delete role' })
   async remove(
     @Param('id') id: string,

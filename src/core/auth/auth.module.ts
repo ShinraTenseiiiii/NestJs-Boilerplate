@@ -10,6 +10,10 @@ import { JwtRefreshStrategy } from './strategies/jwt-refresh.strategy';
 import { LocalStrategy } from './strategies/local.strategy';
 import { User } from '../../modules/users/entities/user.entity';
 import { RefreshToken } from '../../modules/users/entities/refresh-token.entity';
+import { TenantsModule } from '../../modules/tenants/tenants.module';
+import { RolesModule } from '../../modules/roles/roles.module';
+import { PermissionsModule } from '../../modules/permissions/permissions.module';
+import { UsersModule } from '../../modules/users/users.module';
 
 @Module({
   imports: [
@@ -17,6 +21,10 @@ import { RefreshToken } from '../../modules/users/entities/refresh-token.entity'
     PassportModule,
     JwtModule.register({}),
     ConfigModule,
+    TenantsModule,
+    RolesModule,
+    PermissionsModule,
+    UsersModule,
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtStrategy, JwtRefreshStrategy, LocalStrategy],

@@ -30,7 +30,7 @@ export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
   @Post()
-  @Permissions('users.create')
+  @Permissions('Administration.Users.Create')
   @ApiOperation({ summary: 'Create a new user' })
   @ApiResponse({ status: 201, description: 'User created successfully' })
   async create(
@@ -42,7 +42,7 @@ export class UsersController {
   }
 
   @Get()
-  @Permissions('users.read')
+  @Permissions('Administration.Users.View')
   @ApiOperation({ summary: 'Get all users' })
   @ApiResponse({ status: 200, description: 'Users retrieved successfully' })
   async findAll(
@@ -75,7 +75,7 @@ export class UsersController {
   }
 
   @Get(':id')
-  @Permissions('users.read')
+  @Permissions('Administration.Users.View')
   @ApiOperation({ summary: 'Get user by id' })
   @ApiResponse({ status: 200, description: 'User retrieved successfully' })
   async findOne(
@@ -87,7 +87,7 @@ export class UsersController {
   }
 
   @Patch(':id')
-  @Permissions('users.update')
+  @Permissions('Administration.Users.Edit')
   @ApiOperation({ summary: 'Update user' })
   @ApiResponse({ status: 200, description: 'User updated successfully' })
   async update(
@@ -100,7 +100,7 @@ export class UsersController {
   }
 
   @Delete(':id')
-  @Permissions('users.delete')
+  @Permissions('Administration.Users.Delete')
   @ApiOperation({ summary: 'Delete user' })
   @ApiResponse({ status: 200, description: 'User deleted successfully' })
   async remove(
