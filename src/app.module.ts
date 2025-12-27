@@ -27,6 +27,9 @@ import { SettingsModule } from './modules/settings/settings.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { EmailModule } from './modules/email/email.module';
 import { FilesModule } from './modules/files/files.module';
+import { FruitsModule } from './modules/fruits/fruits.module';
+import { FlowersModule } from './modules/flowers/flowers.module';
+import { SharedModule } from './shared/shared.module';
 
 // Guards, Filters, Interceptors
 import { JwtAuthGuard } from './core/auth/guards/jwt-auth.guard';
@@ -83,6 +86,9 @@ import { TransformInterceptor } from './core/interceptors/transform.interceptor'
     NotificationsModule,
     EmailModule,
     FilesModule,
+    FruitsModule,
+    FlowersModule,
+    SharedModule,
   ],
   providers: [
     // Global JWT Guard
